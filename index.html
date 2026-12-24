@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#131024">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Rescue Wave — Fox & Timy</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="canvas-container"></div>
+
+<!-- HUD ATAS -->
+<div id="hud-top" class="hud-layer">
+  <div class="hud-group">
+    <div class="glass pill-counter">
+      <span class="pill-icon">🏮</span>
+      <span id="hud-rescued">0</span>
+      <span class="sub">/ <span id="hud-total">0</span> Warga</span>
+    </div>
+    <div class="glass hearts-box" id="hud-hearts"></div>
+  </div>
+
+  <div class="glass map-progress-box">
+    <div class="map-progress-head">
+      <span id="hud-stage-name">Pesisir Desa</span>
+      <span id="hud-dist">0 m / 360 m</span>
+    </div>
+    <div class="map-progress-track">
+      <div id="map-progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="hud-group">
+    <div class="glass score-box">
+      <div class="score-label" id="hud-diff-label">NORMAL</div>
+      <div class="score-value" id="hud-score">0</div>
+    </div>
+    <button class="glass icon-btn" id="btn-mute" title="Musik">🔊</button>
+    <button class="glass icon-btn" id="btn-home" title="Menu">🏠</button>
+  </div>
+</div>
+
+<!-- SPEECH BUBBLE -->
+<div id="speech-bubble" class="speech-bubble">
+  <div class="speech-avatar" id="speech-avatar">🦊</div>
+  <div>
+    <div class="speech-name" id="speech-name">Fox</div>
+    <div class="speech-text" id="speech-text"></div>
+  </div>
+</div>
+
+<!-- INTRO OVERVIEW BANNER -->
+<div id="intro-banner" class="intro-banner">
+  <div class="intro-badge">🗺️ PETA EVAKUASI</div>
+  <h2>Menuju Puncak Gunung</h2>
+  <p>Perhatikan jalur evakuasi dari pesisir hingga puncak...</p>
+</div>
+
+<!-- CHECKLIST RINGKAS -->
+<div id="checklist-card" class="glass">
+  <div class="check-row done" id="chk-1"><span class="ck">✓</span> Mulai evakuasi</div>
+  <div class="check-row" id="chk-2"><span class="ck">✓</span> Selamatkan 6 warga</div>
+  <div class="check-row" id="chk-3"><span class="ck">✓</span> Jawab 1 kuis bencana</div>
+  <div class="check-row" id="chk-4"><span class="ck">✓</span> Capai puncak gunung</div>
+</div>
+
+<!-- MENU UTAMA (SIMPEL & BERSIH) -->
+<div id="menu-screen">
+  <div class="menu-card glass">
+    <div class="menu-left">
+      <div class="brand-tag">MISI KEMANUSIAAN & KESIAPSIAGAAN BENCANA</div>
+      <h1 class="game-title">RESCUE WAVE</h1>
+      <p class="game-sub">Pilih penyelamat, kumpulkan warga, dan capai Puncak Gunung Evakuasi.</p>
+
+      <div class="section-label">Pilih Karakter</div>
+      <div class="char-grid">
+        <div class="char-card selected" data-char="fox">
+          <div class="char-preview-wrap">
+            <canvas id="prev-fox" width="220" height="160"></canvas>
+          </div>
+          <div class="char-meta">
+            <h3>Fox</h3>
+            <p>Rubah penyelamat lincah</p>
+          </div>
+        </div>
+
+        <div class="char-card" data-char="timy">
+          <div class="char-preview-wrap">
+            <canvas id="prev-timy" width="220" height="160"></canvas>
+          </div>
+          <div class="char-meta">
+            <h3>Timy</h3>
+            <p>Relawan gadis sigap</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">Mode Bermain</div>
+      <div class="diff-row">
+        <button class="diff-btn" data-diff="easy">Easy<small>Santai · 4 Nyawa</small></button>
+        <button class="diff-btn selected" data-diff="normal">Normal<small>Seimbang · 3 Nyawa</small></button>
+        <button class="diff-btn" data-diff="hard">Hard<small>Tantangan · 3 Nyawa</small></button>
+      </div>
+
+      <div class="menu-actions">
+        <button class="btn btn-primary" id="btn-start">🚀 MULAI MISI</button>
+        <button class="btn btn-secondary" id="btn-guide">📖 Panduan</button>
+      </div>
+    </div>
+
+    <div class="menu-right">
+      <div class="showcase-box glass">
+        <div class="showcase-head">
+          <span id="showcase-name">FOX</span>
+          <span>LIVE 3D</span>
+        </div>
+        <div id="menu-stage-3d"></div>
+        <div class="showcase-quote" id="showcase-quote">
+          “Saya Fox! Saya akan menyelamatkan warga yang terjebak bencana!”
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KONTROL SENTUH (HP) -->
+<div id="touch-controls" class="touch-controls" aria-hidden="true">
+  <div id="joystick-base" class="joystick-base" aria-label="Joystick gerak">
+    <div id="joystick-knob" class="joystick-knob"></div>
+  </div>
+  <div class="touch-actions">
+    <button type="button" class="touch-btn slide" id="btn-slide">SLIDE</button>
+    <button type="button" class="touch-btn jump" id="btn-jump">LOMPAT</button>
+  </div>
+</div>
+
+<!-- MODAL PANDUAN -->
+<div class="modal-overlay" id="guide-modal">
+  <div class="modal-box glass">
+    <h2>📖 Panduan Bermain <button class="btn btn-secondary btn-sm" id="btn-close-guide">Tutup</button></h2>
+    <ul class="guide-list">
+      <li><b>📱 Di HP:</b> Geser <b>joystick kiri</b> untuk bergerak, tombol <b>LOMPAT</b> & <b>SLIDE</b> di kanan bawah, dan geser layar untuk memutar kamera.</li>
+      <li><b>🕹️ Di Komputer:</b> <b>W / S</b> maju-mundur, <b>A / D</b> kiri-kanan, <b>Mouse Drag</b> putar kamera, <b>Space</b> lompat, <b>Shift / C</b> slide.</li>
+      <li><b>👨‍👩‍👧‍👦 Rombongan:</b> Dekati warga (ibu, anak sekolah, lansia, petani, nelayan, relawan, turis) agar bergabung di belakangmu.</li>
+      <li><b>⚠️ Rintangan:</b> Lompati puing, palang jalan & tiang listrik, slide di bawah papan roboh, hindari lumpur banjir yang memperlambat. Menabrak rintangan mengurangi nyawa dan membuat 2 warga tercecer.</li>
+      <li><b>❓ Box Kuis:</b> Sentuh kotak bercahaya untuk menjawab kuis kesiapsiagaan bencana. Benar = +poin & +1 nyawa.</li>
+      <li><b>⛰️ Finish:</b> Capai gapura Puncak Gunung Evakuasi untuk melihat skor & jumlah warga selamat.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- MODAL KUIS -->
+<div class="modal-overlay" id="quiz-modal">
+  <div class="modal-box glass">
+    <div class="quiz-top">
+      <h2 style="margin:0;">❓ Kuis Kesiapsiagaan Bencana</h2>
+      <div class="quiz-timer-pill" id="quiz-timer-pill">⏱️ 18s</div>
+    </div>
+    <div class="quiz-q" id="quiz-question"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+</div>
+
+<!-- MODAL VICTORY -->
+<div class="modal-overlay" id="victory-modal">
+  <div class="modal-box glass victory-box">
+    <div class="victory-badge">⛰️ PUNCAK GUNUNG TERCAPAI</div>
+    <h2 class="victory-title">MISI SELAMAT!</h2>
+    <p class="victory-sub" id="victory-sub"></p>
+    <div class="stars-row" id="victory-stars">⭐⭐⭐</div>
+
+    <div class="score-bar-section">
+      <div class="score-bar-labels">
+        <span>Total Skor</span>
+        <strong id="victory-score-num">0</strong>
+      </div>
+      <div class="score-bar-track">
+        <div id="victory-score-fill"></div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-item"><div class="num" id="vic-rescued">0</div><div class="lbl">Warga Selamat</div></div>
+      <div class="stat-item"><div class="num" id="vic-quiz">0</div><div class="lbl">Kuis Benar</div></div>
+      <div class="stat-item"><div class="num" id="vic-dist">0 m</div><div class="lbl">Jarak</div></div>
+      <div class="stat-item"><div class="num" id="vic-lives">3</div><div class="lbl">Sisa Nyawa</div></div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" id="btn-vic-retry">🔄 Main Lagi</button>
+      <button class="btn btn-secondary" id="btn-vic-menu">🏠 Menu Utama</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GAME OVER -->
+<div class="modal-overlay" id="gameover-modal">
+  <div class="modal-box glass" style="text-align:center;">
+    <div class="victory-badge" style="color:#ff8a96;border-color:#ff6b7a;">MISI TERHENTI</div>
+    <h2 class="victory-title" style="color:#ff6b7a;">NYAWA HABIS</h2>
+    <p class="victory-sub" id="go-reason"></p>
+    <div class="stats-grid">
+      <div class="stat-item"><div class="num" id="go-rescued">0</div><div class="lbl">Warga Selamat</div></div>
+      <div class="stat-item"><div class="num" id="go-dist">0 m</div><div class="lbl">Jarak</div></div>
+      <div class="stat-item"><div class="num" id="go-score">0</div><div class="lbl">Skor</div></div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-primary" id="btn-retry">🔄 Coba Lagi</button>
+      <button class="btn btn-secondary" id="btn-back-menu">🏠 Menu Utama</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/models.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
